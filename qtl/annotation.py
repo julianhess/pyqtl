@@ -574,7 +574,8 @@ class Gene(object):
              domains_df=None, highlight_exons=None, show_biotype=True,
              highlight_introns=None, highlight_introns2=None,
              highlight_color='tab:red', clip_on=False, yoffset=0, xlim=None,
-             highlight_transcripts=None, exclude_biotypes=[]):
+             highlight_transcripts=None, exclude_biotypes=[],
+             blank_region=None):
         """
         Plots the transcript structure of the gene.
 
@@ -840,6 +841,18 @@ class Gene(object):
             e = self.map_pos(int(e))
             patch = patches.Rectangle((s, -0.5), e-s, len(transcripts), fc=highlight_region_color, alpha=0.5, zorder=-2, clip_on=clip_on)
             ax.add_patch(patch)
+
+        if blank_region is not None:
+            if isinstance(blank_region, str):
+                blank_region = [blank_region]
+            y_mid = yoffset + (len(transcripts) - 1) / 2
+            for br in blank_region:
+                s,e = br.split(':')[-1].split('-')
+                s = self.map_pos(int(s))
+                e = self.map_pos(int(e))
+                patch = patches.Rectangle((s, -0.5), e-s, len(transcripts) + yoffset, fc='white', alpha=1, zorder=4, clip_on=clip_on)
+                ax.add_patch(patch)
+                ax.plot([s, e], [y_mid, y_mid], color='k', linestyle=':', lw=1, zorder=5, clip_on=clip_on)
 
         ax.set_ylim([-0.5, i+0.5])
 
