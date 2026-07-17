@@ -524,7 +524,7 @@ def plot_ld(ld_df, ld_threshold=0.1, s=0.25, alpha=1, yscale=3, xunit=1e6, ld_bo
 
     if cax is not None:
         hc = plt.colorbar(h, cax=cax)
-        hc.set_label('$\mathregular{R^2}$', fontsize=12, rotation=0, ha='left', va='center')
+        hc.set_label(r'$\mathregular{R^2}$', fontsize=12, rotation=0, ha='left', va='center')
         hc.locator = ticker.MaxNLocator(min_n_ticks=3, nbins=2)
     xlim = np.array([start_pos, end_pos]) / xunit
     ax.set_xlim(xlim)
@@ -740,7 +740,7 @@ def plot_locus_summary(region_str, tracks_dict=None, ld_df=None, ld_bounds=None,
 
 def plot_effects(dfs, args, ax=None,
                  xspace=[2.25,2,0.5], yspace=[0.5,3,0.5], xlim=None,
-                 xlabel='log$\mathregular{_{2}}$(Fold enrichment)', ylabel=None):
+                 xlabel=r'log$\mathregular{_{2}}$(Fold enrichment)', ylabel=None):
     """"""
 
     if isinstance(dfs, pd.DataFrame):
@@ -855,8 +855,8 @@ def qqplot(pval, pval_null=None, ntests=None, ntests_null=None, max_values=10000
     ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True, min_n_ticks=5, nbins=4))
     ax.yaxis.set_major_locator(ticker.MaxNLocator(integer=True, min_n_ticks=5, nbins=4))
 
-    ax.set_xlabel('Expected -log$\mathregular{_{10}}$(p-value)', fontsize=fontsize)
-    ax.set_ylabel('Observed -log$\mathregular{_{10}}$(p-value)', fontsize=fontsize)
+    ax.set_xlabel(r'Expected -log$\mathregular{_{10}}$(p-value)', fontsize=fontsize)
+    ax.set_ylabel(r'Observed -log$\mathregular{_{10}}$(p-value)', fontsize=fontsize)
     format_plot(ax, fontsize=fontsize-2)
 
     xlim = ax.get_xlim()
@@ -1193,7 +1193,7 @@ def hexdensity(x, y, bounds=None, bins='log', scale='log',
 
     if cax is not None:
         hc = plt.colorbar(h, cax=cax, orientation='vertical', ticks=ticker.LogLocator(numticks=4))
-        hc.set_label('log$\mathregular{_{10}}$('+entity+')', fontsize=fontsize)
+        hc.set_label(r'log$\mathregular{_{10}}$(' + entity + ')', fontsize=fontsize)
 
     if isinstance(x, pd.Series):
         ax.set_xlabel(f'{x.name} ({unit})' if unit is not None else f'{x.name}', fontsize=fontsize)

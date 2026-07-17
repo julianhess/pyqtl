@@ -72,7 +72,7 @@ def load_eqtl(eqtl_file, gene_id, chrom=None):
     if eqtl_file.endswith('parquet'):
         p = eqtl_file
         if chrom is not None:
-            p = eqtl_file.replace(re.findall('chr\d+', eqtl_file)[0], chrom)
+            p = eqtl_file.replace(re.findall(r'chr\d+', eqtl_file)[0], chrom)
         cols = ['phenotype_id', 'variant_id', 'pval_gi', 'pval_nominal']
         eqtl_df = pd.read_parquet(p, columns=cols)
         eqtl_df = eqtl_df[eqtl_df['phenotype_id'] == gene_id].set_index('variant_id').rename(columns={'pval_gi':'pval_nominal'})
@@ -150,7 +150,7 @@ def compare_loci(pval_df1, pval_df2, r2_s, variant_id=None, rs_id=None,
                                        ticks=bounds[1:],
                                        spacing='proportional',
                                        orientation='vertical')
-        cax.set_title('r$\mathregular{^2}$', fontsize=12)
+        cax.set_title(r'r$\mathregular{^2}$', fontsize=12)
         cax.set_ylim([0,1])
 
     if rs_id is not None:
@@ -190,8 +190,8 @@ def compare_loci(pval_df1, pval_df2, r2_s, variant_id=None, rs_id=None,
     ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True, min_n_ticks=4, nbins=5))
     ax.yaxis.set_major_locator(ticker.MaxNLocator(integer=True, min_n_ticks=4, nbins=5))
 
-    ax.set_xlabel('-log$\mathregular{_{10}}$(p-value)', fontsize=12)
-    ax.set_ylabel('-log$\mathregular{_{10}}$(p-value)', fontsize=12)
+    ax.set_xlabel(r'-log$\mathregular{_{10}}$(p-value)', fontsize=12)
+    ax.set_ylabel(r'-log$\mathregular{_{10}}$(p-value)', fontsize=12)
 
     ax.set_xlim([0, ax.get_xlim()[1]])
     ax.set_ylim([0, ax.get_ylim()[1]])
@@ -209,7 +209,7 @@ def plot_locus(pvals, variant_ids=None, gene=None, r2_s=None, rs_id=None,
                xlim=None, ymax=None, miny=5, sharey=None, labels=None, label_fontsize=12, title=None, shade_range=None, shade_color='#cecece',
                label_pos='left', gene_label_pos=None, chr_label_pos='bottom', window=200000, colorbar=True, gene_scale=0.33,
                dl=0.75, aw=4, dr=0.75, db=0.5, ah=1.25, dt=0.25, ds=0.1, gh=0.2, th=1.5, ytext=5,
-               single_ylabel=False, ylabel='-log$\mathregular{_{10}}$(p-value)', rasterized=False):
+               single_ylabel=False, ylabel=r'-log$\mathregular{_{10}}$(p-value)', rasterized=False):
     """
       pvals: pd.DataFrame, or list of pd.DataFrame. Must contain 'pval_nominal' and 'position' columns.
       variant_ids:
@@ -295,7 +295,7 @@ def plot_locus(pvals, variant_ids=None, gene=None, r2_s=None, rs_id=None,
                                        spacing='proportional',
                                        orientation='vertical')
         cax.set_ylim([0,1])
-        cax.set_title('r$\mathregular{^2}$', fontsize=12)
+        cax.set_title(r'r$\mathregular{^2}$', fontsize=12)
 
     # common set of variants
     common_ix = pvals[0].index
@@ -458,7 +458,7 @@ def plot_locus(pvals, variant_ids=None, gene=None, r2_s=None, rs_id=None,
         # for ax in axes:
         #     x.set_ylabel(None)
         m = db + (n*ah + (n-1)*ds)/2
-        fig.text(0.035, m/fh, '-log$\mathregular{_{10}}$(p-value)', va='center', rotation=90, fontsize=14);
+        fig.text(0.035, m/fh, r'-log$\mathregular{_{10}}$(p-value)', va='center', rotation=90, fontsize=14);
     else:
         for k,ax in enumerate(axes):
             ax.set_ylabel(ylabels[k], fontsize=12)#, labelpad=15)

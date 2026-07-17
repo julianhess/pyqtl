@@ -99,7 +99,7 @@ def calculate_association(genotype, phenotype_s, covariates_df=None, impute=True
             df['r2'] = locusplot.compute_ld(genotype, df['pval_nominal'].idxmin())
 
     # if isinstance(df.index[0], str) and '_' in df.index[0]:  # assume variant IDs in format chr_pos_ref_alt_build
-    if isinstance(df.index[0], str) and len(re.findall("^(?:chr)?\w_?\d+_", df.index[0])) == 1:
+    if isinstance(df.index[0], str) and len(re.findall(r"^(?:chr)?\w_?\d+_", df.index[0])) == 1:
         df['chr'] = df.index.map(lambda x: x.split('_')[0])
         df['position'] = df.index.map(lambda x: int(x.split('_')[1]))
     if isinstance(p_res_s, pd.Series):
